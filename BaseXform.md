@@ -19,7 +19,8 @@
 - よくあるパターン
   - （子要素の存在が期待される場合：）子要素の処理中 (!!this.parser === true) なら、this.parser.parseClose()に流す
     - その返り値がfalseの場合、子要素の処理完了を意味するので、this.parserにundefinedを代入する
-      - このとき、parserのmodelを抽出すると良さそう
+      - このとき、parserのmodelを抽出すると良さそう？（あまり実装見かけないが）
   - 子要素の処理中でない (!!this.parser === false) なら
     - 自身の処理終了 (name === this.tag) なら、falseを返す
+      - このとき、parserたちのmodelを取り出して上げると良い
     - それ以外はtrueを返す（これは、子要素の処理中でないのに自身以外のtagのcloseが来たということ）
